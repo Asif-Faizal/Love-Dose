@@ -36,11 +36,7 @@ class MissionCupidApp extends StatelessWidget {
       title: 'Mission Cupid',
       debugShowCheckedModeBanner: false,
       theme: buildAppTheme(),
-      home: MissionFlow(
-        config: config,
-        initialStage: initialStage,
-        seed: seed,
-      ),
+      home: MissionFlow(config: config, initialStage: initialStage, seed: seed),
     );
   }
 }

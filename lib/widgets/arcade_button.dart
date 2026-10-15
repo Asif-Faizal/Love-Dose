@@ -55,61 +55,48 @@ class _ArcadeButtonState extends State<ArcadeButton> {
           opacity: enabled ? 1 : 0.5,
           child: ConstrainedBox(
             constraints: BoxConstraints(
-              minHeight: 58 + _depth,
+              minHeight: 58,
               minWidth: widget.expand ? double.infinity : 200,
               maxWidth: 420,
             ),
-            child: Stack(
-              children: [
-                Positioned.fill(
-                  top: _depth,
-                  child: DecoratedBox(
-                    decoration: BoxDecoration(
-                      color: shadow,
-                      borderRadius: BorderRadius.circular(20),
-                    ),
-                  ),
+            child: AnimatedContainer(
+              duration: const Duration(milliseconds: 70),
+              margin: EdgeInsets.only(top: offset, bottom: _depth - offset),
+              padding: const EdgeInsets.symmetric(horizontal: 26, vertical: 16),
+              decoration: BoxDecoration(
+                color: widget.color,
+                borderRadius: BorderRadius.circular(20),
+                border: Border.all(
+                  color: Colors.white.withValues(alpha: 0.5),
+                  width: 2,
                 ),
-                AnimatedContainer(
-                  duration: const Duration(milliseconds: 70),
-                  margin: EdgeInsets.only(top: offset, bottom: _depth - offset),
-                  padding: const EdgeInsets.symmetric(
-                    horizontal: 26,
-                    vertical: 16,
-                  ),
-                  decoration: BoxDecoration(
-                    color: widget.color,
-                    borderRadius: BorderRadius.circular(20),
-                    border: Border.all(
-                      color: Colors.white.withValues(alpha: 0.5),
-                      width: 2,
-                    ),
-                  ),
-                  child: Row(
-                    mainAxisSize: MainAxisSize.min,
-                    mainAxisAlignment: MainAxisAlignment.center,
-                    children: [
-                      if (widget.icon != null) ...[
-                        Icon(widget.icon, color: widget.textColor),
-                        const SizedBox(width: 10),
-                      ],
-                      Flexible(
-                        child: Text(
-                          widget.label,
-                          textAlign: TextAlign.center,
-                          style: TextStyle(
-                            fontFamily: Fonts.playful,
-                            fontSize: 20,
-                            fontWeight: FontWeight.w700,
-                            letterSpacing: 1.2,
-                            color: widget.textColor,
-                          ),
-                        ),
+                boxShadow: [
+                  BoxShadow(color: shadow, offset: Offset(0, _depth - offset)),
+                ],
+              ),
+              child: Row(
+                mainAxisSize: MainAxisSize.min,
+                mainAxisAlignment: MainAxisAlignment.center,
+                children: [
+                  if (widget.icon != null) ...[
+                    Icon(widget.icon, color: widget.textColor),
+                    const SizedBox(width: 10),
+                  ],
+                  Flexible(
+                    child: Text(
+                      widget.label,
+                      textAlign: TextAlign.center,
+                      style: TextStyle(
+                        fontFamily: Fonts.playful,
+                        fontSize: 20,
+                        fontWeight: FontWeight.w700,
+                        letterSpacing: 1.2,
+                        color: widget.textColor,
                       ),
-                    ],
+                    ),
                   ),
-                ),
-              ],
+                ],
+              ),
             ),
           ),
         ),
