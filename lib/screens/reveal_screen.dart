@@ -21,22 +21,52 @@ class RevealScreen extends StatefulWidget {
   static List<StoryBeat> beatsFor(ProposalConfig config) => [
     const StoryBeat('Okay… jokes aside.', hold: Duration(milliseconds: 3200)),
     const StoryBeat(
-      'I\'ve been planning this for a while.',
+      'Ninakk just oru  message ayakkayrnn',
       hold: Duration(milliseconds: 3400),
     ),
     const StoryBeat(
-      'I could have just sent you a message.',
+      'But, ith oru memmory ay irkkanam',
       hold: Duration(milliseconds: 3400),
     ),
     const StoryBeat(
-      'But apparently, I decided to build an entire application instead.',
+      'Preshnm nth vecha oru app anne indakkendi vann 😅, sarilla',
       hold: Duration(milliseconds: 4200),
     ),
+    const StoryBeat.pause(Duration(milliseconds: 2000)),
+    const StoryBeat(
+      'Njan evdeyo ketitind, nammal thedi nadakinne enthm nammale vitt akann povue ull '
+      'Nte situation ninne paricheya pedumbo, nte situation vecha - i was not chasing anything '
+      'but somehow.... I found what I was \'not\' looking for, in you.... 😊 ',
+    ),
+    const StoryBeat.pause(Duration(milliseconds: 2000)),
+    const StoryBeat(
+      'Njn ninnod oru Plan B parnjind, seriosly that was my Plan A 😂 '
+      'Hedonic adaptation enn paranj oru Concept ind, That means, every psychological process '
+      'Happy or Sadn, time aakm thorm koraym, stable avm. For me ninnod ulla feelings was opposite '
+      'Oro vattavm ninta msgn aay kathirkkal, ath oru obsession aay maari ',
+    ),
+    const StoryBeat.pause(Duration(milliseconds: 2000)),
+    const StoryBeat(
+      'E right person in wrong time pole ayrnn inj, but ath njn aloich edthappo vere reethiyil aay '
+      'Njn onninm prepared allayrnna samayath aan ninta varav, ann nki thonni \'why now?\' 🤨 '
+      'Sheriknm time alla important ivde, right person ano? yes you are, then a time right alle? yes, of course! '
+      'So, I found you at the right time and nki realise cheyyan thaamasich, you are the right person at the right time 🤗 ',
+    ),
     const StoryBeat.pause(Duration(milliseconds: 2400)),
+    const StoryBeat(
+      'Somewhere, inj first message ayakkimbalm samsaarikimbalm oru stragner aytt polm thoneela '
+      'Enikki ntho oru connection thonni, oru pure heart aytilla oralde energy 📈 '
+      'Seriosly ninnod company avanamenn thonni appo thanne, korach mandi anennm manasilaykk 😆 ',
+    ),
+    const StoryBeat.pause(Duration(milliseconds: 2000)),
+    const StoryBeat(
+      'But, I know you are not perfect, and I am not near perfect either 😅. Atleast inj enne kaalm ethreyo better aan'
+      'Inj beautiful, funny, kind, smart, cute, and kore.. i\'m just a lucky guy Ansu, to have met you 🤷‍♂️'
+    ),
+    const StoryBeat.pause(Duration(milliseconds: 2000)),
     for (final memory in config.sharedMemories)
-      if (memory.trim().isNotEmpty)
-        StoryBeat(memory.trim(), hold: const Duration(milliseconds: 3800)),
-    const StoryBeat('Because there\'s something I\'ve wanted to tell you.'),
+      if (memory.trim().isNotEmpty) StoryBeat(memory.trim()),
+    const StoryBeat('Ninnod ith parayanm, I know it matters'),
   ];
 
   @override
@@ -44,6 +74,7 @@ class RevealScreen extends StatefulWidget {
 }
 
 class _RevealScreenState extends State<RevealScreen> {
+  final _story = GlobalKey<StoryLinesState>();
   bool _ready = false;
 
   @override
@@ -53,7 +84,10 @@ class _RevealScreenState extends State<RevealScreen> {
   }
 
   void _tap() {
-    if (!_ready) return;
+    if (!_ready) {
+      _story.currentState?.skip();
+      return;
+    }
     feedback.light();
     widget.onContinue();
   }
@@ -76,16 +110,21 @@ class _RevealScreenState extends State<RevealScreen> {
               padding: const EdgeInsets.symmetric(horizontal: 32),
               child: Column(
                 children: [
-                  const Spacer(flex: 3),
-                  ConstrainedBox(
-                    constraints: const BoxConstraints(maxWidth: 520),
-                    child: StoryLines(
-                      startDelay: const Duration(milliseconds: 1800),
-                      beats: RevealScreen.beatsFor(widget.config),
-                      onFinished: () => setState(() => _ready = true),
+                  const SizedBox(height: 32),
+                  Expanded(
+                    child: Center(
+                      child: ConstrainedBox(
+                        constraints: const BoxConstraints(maxWidth: 520),
+                        child: StoryLines(
+                          key: _story,
+                          startDelay: const Duration(milliseconds: 1800),
+                          beats: RevealScreen.beatsFor(widget.config),
+                          onFinished: () => setState(() => _ready = true),
+                        ),
+                      ),
                     ),
                   ),
-                  const Spacer(flex: 2),
+                  const SizedBox(height: 24),
                   SizedBox(height: 24, child: _ready ? const _TapHint() : null),
                   const SizedBox(height: 40),
                 ],

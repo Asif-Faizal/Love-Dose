@@ -14,19 +14,19 @@ class ProposalConfig {
   const ProposalConfig({
     this.herName,
     this.myName,
-    this.question = 'Will you be my girlfriend? ❤️',
+    this.question = 'Will you be my better half Ansu? ❤️',
     this.personalMessage =
-        'I promise to make you laugh, support you, annoy you just enough, '
-        'and keep choosing you every day.',
+        'Ninta happy and sad timesl njn indavm '
+        'Actually till you die..',
     this.sharedMemories = const [],
     this.photos = const [],
     this.accentColor,
     this.secondaryAccentColor,
     this.revealMusicAsset,
     this.yesButtonLabel = 'YES, ABSOLUTELY ❤️',
-    this.momentButtonLabel = 'I NEED A MOMENT 🥹',
-    this.successTitle = 'WAIT… SHE SAID YES?! 😭❤️',
-    this.achievementText = 'New achievement unlocked: Her boyfriend.',
+    this.momentButtonLabel = 'NOPE 🥹',
+    this.successTitle = 'WAIT… ANSU SAID YES?! 😭❤️',
+    this.achievementText = 'New achievement unlocked: Love Birds',
   });
 
   /// Her name or nickname. Used only in the finale (never earlier, so the

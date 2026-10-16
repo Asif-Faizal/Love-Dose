@@ -25,11 +25,11 @@ class ProposalScreen extends StatefulWidget {
 
   static const beats = [
     StoryBeat(
-      'Out of all the things I\'ve built…',
+      'Out of all the things I\'ve seen…',
       hold: Duration(milliseconds: 3400),
     ),
     StoryBeat(
-      'You\'re the one thing I can\'t stop thinking about.',
+      'Ansu You\'re the one and only precious person I can think of.',
       hold: Duration(milliseconds: 3800),
     ),
     StoryBeat.pause(Duration(milliseconds: 2200)),

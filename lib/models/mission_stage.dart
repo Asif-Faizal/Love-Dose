@@ -21,11 +21,11 @@ class Reward {
 }
 
 const wheelRewards = <Reward>[
-  Reward('Free coffee', '☕'),
-  Reward('Ice cream', '🍦'),
-  Reward('Movie night', '🎬'),
+  Reward('Without Coffee', '☕'),
+  Reward('Koorkka Upperi', '🍲'),
+  Reward('Puma Ballet', '🩰'),
   Reward('Mystery reward', '🎁'),
-  Reward('Developer\'s respect', '🫡'),
+  Reward('Flowers', '💐'),
 ];
 
 /// The wheel is a playful prop: it always lands here.

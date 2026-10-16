@@ -186,7 +186,7 @@ class _HeartGameScreenState extends State<HeartGameScreen>
           _Overlay(
             child: CompletionPanel(
               emoji: '🏆',
-              message: 'Okay, okay. You can tap a screen. Impressive. 😭',
+              message: 'Okay, okay. screenil kuthaan ariya, sammaych 😭',
               stats:
                   'Hearts caught: ${_game.score}/${_game.targetScore} • '
                   '${_game.remainingSeconds.ceil()}s to spare',

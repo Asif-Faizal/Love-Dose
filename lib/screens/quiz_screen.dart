@@ -34,6 +34,35 @@ class _QuizScreenState extends State<QuizScreen> {
     feedback.play(Sfx.chime, volume: 0.45);
     feedback.medium();
     setState(() => _picked = i);
+    Future.delayed(context.motion(const Duration(milliseconds: 600)), () {
+      if (mounted) _showReaction(i);
+    });
+  }
+
+  Future<void> _showReaction(int i) async {
+    final isLast = _index + 1 == widget.questions.length;
+    await showDialog<void>(
+      context: context,
+      barrierDismissible: false,
+      barrierColor: Palette.ink.withValues(alpha: 0.55),
+      builder: (ctx) => Dialog(
+        backgroundColor: Colors.transparent,
+        elevation: 0,
+        insetPadding: const EdgeInsets.symmetric(horizontal: 24),
+        child: Column(
+          mainAxisSize: MainAxisSize.min,
+          children: [
+            _Reaction(text: _q.reactions[i]),
+            const SizedBox(height: 16),
+            ArcadeButton(
+              label: isLast ? 'SEE RESULTS' : 'NEXT QUESTION',
+              onPressed: () => Navigator.of(ctx).pop(),
+            ),
+          ],
+        ),
+      ),
+    );
+    if (mounted) _next();
   }
 
   void _next() {
@@ -137,26 +166,6 @@ class _QuizScreenState extends State<QuizScreen> {
             ),
             const SizedBox(height: 10),
           ],
-          AnimatedSize(
-            duration: const Duration(milliseconds: 300),
-            child: _picked == null
-                ? const SizedBox(width: double.infinity)
-                : Padding(
-                    padding: const EdgeInsets.only(top: 6),
-                    child: Column(
-                      children: [
-                        _Reaction(text: q.reactions[_picked!]),
-                        const SizedBox(height: 16),
-                        ArcadeButton(
-                          label: _index + 1 == widget.questions.length
-                              ? 'SEE RESULTS'
-                              : 'NEXT QUESTION',
-                          onPressed: _next,
-                        ),
-                      ],
-                    ),
-                  ),
-          ),
         ],
       ),
     );
