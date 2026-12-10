@@ -7,7 +7,7 @@ import '../widgets/finale_background.dart';
 import '../widgets/story_lines.dart';
 
 /// The plot twist: the colour drains out, the noise stops, and the tone
-/// changes. Waits for a tap before moving on.
+/// changes. Lines advance only via the Next button; nothing is skipped.
 class RevealScreen extends StatefulWidget {
   const RevealScreen({
     super.key,
@@ -19,51 +19,38 @@ class RevealScreen extends StatefulWidget {
   final VoidCallback onContinue;
 
   static List<StoryBeat> beatsFor(ProposalConfig config) => [
-    const StoryBeat('Okay… jokes aside.', hold: Duration(milliseconds: 3200)),
-    const StoryBeat(
-      'Ninakk just oru  message ayakkayrnn',
-      hold: Duration(milliseconds: 3400),
-    ),
-    const StoryBeat(
-      'But, ith oru memmory ay irkkanam',
-      hold: Duration(milliseconds: 3400),
-    ),
+    const StoryBeat('Okay… jokes aside.'),
+    const StoryBeat('Ninakk just oru message ayakkayrnn'),
+    const StoryBeat('But, ith oru memmory ay irkkanam'),
     const StoryBeat(
       'Preshnm nth vecha oru app anne indakkendi vann 😅, sarilla',
-      hold: Duration(milliseconds: 4200),
     ),
-    const StoryBeat.pause(Duration(milliseconds: 2000)),
     const StoryBeat(
-      'Njan evdeyo ketitind, nammal thedi nadakinne enthm nammale vitt akann povue ull '
-      'Nte situation ninne paricheya pedumbo, nte situation vecha - i was not chasing anything '
-      'but somehow.... I found what I was \'not\' looking for, in you.... 😊 ',
+      'Nammal enthengilum pirake orupaad odumpol athu nammale vittu akannu povum ennu njan evdeyo kettittund.\n'
+      'Ninne parichayappetta aa samayathu njan angane onnum chase cheyyukayayirunnilla.\n'
+      'Pakshe, unexpectedly, I ended up finding everything I didn\'t even know I was looking for—right in you. 😊',
     ),
-    const StoryBeat.pause(Duration(milliseconds: 2000)),
     const StoryBeat(
-      'Njn ninnod oru Plan B parnjind, seriosly that was my Plan A 😂 '
-      'Hedonic adaptation enn paranj oru Concept ind, That means, every psychological process '
-      'Happy or Sadn, time aakm thorm koraym, stable avm. For me ninnod ulla feelings was opposite '
-      'Oro vattavm ninta msgn aay kathirkkal, ath oru obsession aay maari ',
+      'Njn ninnod oru Plan B parnjind, seriosly that was my Plan A 😂\n'
+      'Hedonic adaptation enn paranj oru Concept ind, That means, every psychological process\n'
+      'Happy or Sadn, time aakm thorm koraym, stable avm. For me ninnod ulla feelings was opposite\n'
+      'Oro vattavm ninta msgn aay kathirkkal, ath oru obsession aay maari',
     ),
-    const StoryBeat.pause(Duration(milliseconds: 2000)),
     const StoryBeat(
-      'E right person in wrong time pole ayrnn inj, but ath njn aloich edthappo vere reethiyil aay '
-      'Njn onninm prepared allayrnna samayath aan ninta varav, ann nki thonni \'why now?\' 🤨 '
-      'Sheriknm time alla important ivde, right person ano? yes you are, then a time right alle? yes, of course! '
-      'So, I found you at the right time and nki realise cheyyan thaamasich, you are the right person at the right time 🤗 ',
+      'E right person in wrong time pole ayrnn inj, but ath njn aloich edthappo vere reethiyil aay\n'
+      'Njn onninm prepared allayrnna samayath aan ninta varav, ann nki thonni \'why now?\' 🤨\n'
+      'Sheriknm time alla important ivde, right person ano? yes you are, then a time right alle? yes, of course!\n'
+      'So, I found you at the right time and nki realise cheyyan thaamasich, you are the right person at the right time 🤗',
     ),
-    const StoryBeat.pause(Duration(milliseconds: 2400)),
     const StoryBeat(
-      'Somewhere, inj first message ayakkimbalm samsaarikimbalm oru stragner aytt polm thoneela '
-      'Enikki ntho oru connection thonni, oru pure heart aytilla oralde energy 📈 '
-      'Seriosly ninnod company avanamenn thonni appo thanne, korach mandi anennm manasilaykk 😆 ',
+      'Somewhere, inj first message ayakkimbalm samsaarikimbalm oru stragner aytt polm thoneela\n'
+      'Enikki ntho oru connection thonni, oru pure heart aytilla oralde energy 📈\n'
+      'Seriosly ninnod company avanamenn thonni appo thanne, korach mandi anennm manasilaykk 😆',
     ),
-    const StoryBeat.pause(Duration(milliseconds: 2000)),
     const StoryBeat(
-      'But, I know you are not perfect, and I am not near perfect either 😅. Atleast inj enne kaalm ethreyo better aan'
-      'Inj beautiful, funny, kind, smart, cute, and kore.. i\'m just a lucky guy Ansu, to have met you 🤷‍♂️'
+      'But, I know you are not perfect, and I am not near perfect either 😅. Atleast inj enne kaalm ethreyo better aan\n'
+      'Inj beautiful, funny, kind, smart, cute, and kore.. i\'m just a lucky guy Ansu, to have met you 🤷‍♂️',
     ),
-    const StoryBeat.pause(Duration(milliseconds: 2000)),
     for (final memory in config.sharedMemories)
       if (memory.trim().isNotEmpty) StoryBeat(memory.trim()),
     const StoryBeat('Ninnod ith parayanm, I know it matters'),
@@ -83,11 +70,15 @@ class _RevealScreenState extends State<RevealScreen> {
     feedback.startMusic(widget.config.revealMusicAsset);
   }
 
-  void _tap() {
-    if (!_ready) {
-      _story.currentState?.skip();
-      return;
-    }
+  void _onNext() {
+    feedback.light();
+    final story = _story.currentState;
+    if (story == null) return;
+    final advanced = story.next();
+    if (!advanced && mounted) setState(() => _ready = true);
+  }
+
+  void _continue() {
     feedback.light();
     widget.onContinue();
   }
@@ -97,41 +88,86 @@ class _RevealScreenState extends State<RevealScreen> {
     final accent = widget.config.accentColor ?? Palette.rose;
     return Scaffold(
       backgroundColor: Palette.night,
-      body: GestureDetector(
-        behavior: HitTestBehavior.opaque,
-        onTap: _tap,
-        child: FinaleBackground(
-          accent: accent,
-          secondary: widget.config.secondaryAccentColor ?? Palette.gold,
-          glow: 0.12,
-          particles: 24,
-          child: SafeArea(
-            child: Padding(
-              padding: const EdgeInsets.symmetric(horizontal: 32),
-              child: Column(
-                children: [
-                  const SizedBox(height: 32),
-                  Expanded(
-                    child: Center(
-                      child: ConstrainedBox(
-                        constraints: const BoxConstraints(maxWidth: 520),
-                        child: StoryLines(
-                          key: _story,
-                          startDelay: const Duration(milliseconds: 1800),
-                          beats: RevealScreen.beatsFor(widget.config),
-                          onFinished: () => setState(() => _ready = true),
-                        ),
+      body: FinaleBackground(
+        accent: accent,
+        secondary: widget.config.secondaryAccentColor ?? Palette.gold,
+        glow: 0.12,
+        particles: 24,
+        child: SafeArea(
+          child: Padding(
+            padding: const EdgeInsets.symmetric(horizontal: 32),
+            child: Column(
+              children: [
+                const SizedBox(height: 32),
+                Expanded(
+                  child: Center(
+                    child: ConstrainedBox(
+                      constraints: const BoxConstraints(maxWidth: 520),
+                      child: StoryLines(
+                        key: _story,
+                        manual: true,
+                        startDelay: const Duration(milliseconds: 1800),
+                        beats: RevealScreen.beatsFor(widget.config),
+                        onFinished: () {
+                          if (mounted) setState(() => _ready = true);
+                        },
                       ),
                     ),
                   ),
-                  const SizedBox(height: 24),
-                  SizedBox(height: 24, child: _ready ? const _TapHint() : null),
-                  const SizedBox(height: 40),
-                ],
-              ),
+                ),
+                const SizedBox(height: 24),
+                if (_ready)
+                  GestureDetector(
+                    behavior: HitTestBehavior.opaque,
+                    onTap: _continue,
+                    child: const SizedBox(height: 48, child: _TapHint()),
+                  )
+                else
+                  _NextButton(accent: accent, onPressed: _onNext),
+                const SizedBox(height: 40),
+              ],
             ),
           ),
         ),
+      ),
+    );
+  }
+}
+
+class _NextButton extends StatelessWidget {
+  const _NextButton({required this.accent, required this.onPressed});
+
+  final Color accent;
+  final VoidCallback onPressed;
+
+  @override
+  Widget build(BuildContext context) {
+    return TextButton(
+      onPressed: onPressed,
+      style: TextButton.styleFrom(
+        foregroundColor: Palette.pearl,
+        padding: const EdgeInsets.symmetric(horizontal: 28, vertical: 14),
+      ),
+      child: Row(
+        mainAxisSize: MainAxisSize.min,
+        children: [
+          Text(
+            'Next',
+            style: TextStyle(
+              fontFamily: Fonts.elegant,
+              fontStyle: FontStyle.italic,
+              letterSpacing: 2,
+              fontSize: 18,
+              color: Palette.pearl.withValues(alpha: 0.9),
+            ),
+          ),
+          const SizedBox(width: 8),
+          Icon(
+            Icons.arrow_forward_rounded,
+            size: 18,
+            color: accent.withValues(alpha: 0.9),
+          ),
+        ],
       ),
     );
   }
@@ -174,8 +210,9 @@ class _TapHintState extends State<_TapHint>
     return FadeTransition(
       opacity: _c,
       child: Text(
-        'tap anywhere',
-        semanticsLabel: 'Tap anywhere to continue',
+        'tap to continue',
+        semanticsLabel: 'Tap to continue',
+        textAlign: TextAlign.center,
         style: TextStyle(
           fontFamily: Fonts.elegant,
           fontStyle: FontStyle.italic,

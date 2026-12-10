@@ -132,8 +132,8 @@ class _MemoryGameScreenState extends State<MemoryGameScreen> {
                     child: CompletionPanel(
                       emoji: '🧠',
                       message:
-                          'Your memory is actually pretty good. This '
-                          'information will be useful later. 👀',
+                          'Budhi illa kuttiyaanalle, pakshe thonilla '
+                          'Nalletha, pinneed use aakm ith. 👀',
                       stats: 'Finished in ${_game.moves} moves',
                       buttonLabel: 'NEXT LEVEL',
                       onContinue: widget.onComplete,

@@ -107,7 +107,7 @@ class _HomeScreenState extends State<HomeScreen>
                         ),
                         const SizedBox(height: 18),
                         const Text(
-                          'Oru Cheriye Game for Ansu, '
+                          'Oru Cheriye Game for Anshoo, '
                           'To test your knowledge and skills '
                           'And to make you say YES to me 🤗',
                           textAlign: TextAlign.center,

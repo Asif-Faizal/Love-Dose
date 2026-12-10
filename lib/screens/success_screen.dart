@@ -124,8 +124,8 @@ class _SuccessScreenState extends State<SuccessScreen> {
                           Column(
                             children: [
                               Text(
-                                'Made with ❤️, an unreasonable amount of code, '
-                                'and a very nervous developer.',
+                                'Made with ❤️, pinne kore nerm irn code cheyth, '
+                                'for my better half Anshootty.',
                                 textAlign: TextAlign.center,
                                 style: TextStyle(
                                   fontSize: 15,
@@ -150,7 +150,7 @@ class _SuccessScreenState extends State<SuccessScreen> {
                               TextButton.icon(
                                 onPressed: widget.onReplay,
                                 icon: const Icon(Icons.replay_rounded),
-                                label: const Text('Play again'),
+                                label: const Text('Start Over'),
                                 style: TextButton.styleFrom(
                                   foregroundColor: Palette.pearl.withValues(
                                     alpha: 0.75,

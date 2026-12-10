@@ -49,7 +49,7 @@ class MomentScreen extends StatelessWidget {
                     const DelayedReveal(
                       delay: Duration(milliseconds: 300),
                       child: Text(
-                        'No pressure. Take your time. ❤️',
+                        'No pressure. Samayam edtholuo madam. ❤️',
                         textAlign: TextAlign.center,
                         style: TextStyle(
                           fontFamily: Fonts.elegant,
@@ -63,7 +63,7 @@ class MomentScreen extends StatelessWidget {
                     const DelayedReveal(
                       delay: Duration(milliseconds: 1400),
                       child: Text(
-                        'Whatever your answer, I\'m glad I got to tell you how '
+                        'Enth thanne ayaalm nki ithonn parayaan pattiyallo 😮‍💨 '
                         'I feel.',
                         textAlign: TextAlign.center,
                         style: body,

@@ -14,7 +14,7 @@ class ProposalConfig {
   const ProposalConfig({
     this.herName,
     this.myName,
-    this.question = 'Will you be my better half Ansu? ❤️',
+    this.question = 'Will you be my better half Anshoo? ❤️',
     this.personalMessage =
         'Ninta happy and sad timesl njn indavm '
         'Actually till you die..',
@@ -25,7 +25,7 @@ class ProposalConfig {
     this.revealMusicAsset,
     this.yesButtonLabel = 'YES, ABSOLUTELY ❤️',
     this.momentButtonLabel = 'NOPE 🥹',
-    this.successTitle = 'WAIT… ANSU SAID YES?! 😭❤️',
+    this.successTitle = 'WAIT… ANSHOO SAID YES?! 😭❤️',
     this.achievementText = 'New achievement unlocked: Love Birds',
   });
 

@@ -151,7 +151,7 @@ class _RewardScreenState extends State<RewardScreen>
           key: const ValueKey('ready'),
           children: [
             const Text(
-              'Every player wins something. Allegedly.',
+              'Enthenkilm kittumenn predeekshikka lle??. Anshootty..',
               textAlign: TextAlign.center,
               style: TextStyle(fontSize: 18, fontWeight: FontWeight.w600),
             ),
@@ -159,7 +159,7 @@ class _RewardScreenState extends State<RewardScreen>
             ArcadeButton(label: 'SPIN!', onPressed: _start),
             const SizedBox(height: 8),
             Text(
-              'All prizes are fictional and redeemable in hugs or snacks.',
+              'All prizes are fictional and does not represent any real life gift.',
               textAlign: TextAlign.center,
               style: TextStyle(
                 fontSize: 13,
