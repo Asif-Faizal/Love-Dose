@@ -26,52 +26,135 @@ class RevealScreen extends StatefulWidget {
       'Preshnm nth vecha oru app anne indakkendi vann 😅, sarilla',
     ),
     const StoryBeat(
-      'Okay, ini parayan pokunnath kurach cheesy aanu… sahichoo 🙈',
+      'Okay, ini parayan pokunnath kurach cheesy aanu… sahichoo, oole 🙈',
+    ),
+
+    // ── Chapter 1: Before you ──────────────────────────────────────────
+    const StoryBeat(
+      'Oru kadha parayatte? 📖\n'
+      'Nammal randuperum ulla oru cheriya kadha.',
     ),
     const StoryBeat(
-      'Sathyam paranja, ninne parichayappedumbol njan onnum thedi nadakkuvayrnnilla.\n'
-      'Enthenkilum onnu kittiyaal mathi enna mood aayrnnu.\n'
-      'Pakshe kittiyath… ninne. Vere onninum pakaram vekkan pattatha onnu 🫠',
+      'Kadha thudangunnath oru normal divasathil aanu.\n'
+      'Onnum thedi nadakkunnilla, aareyum kaathirikkunnilla.',
     ),
     const StoryBeat(
-      'Maybe, ninte peru polum ariyunnathinu munpe njan thedikkondirunnath ninne thanne aayirikkum.\n'
-      'Athukondaavum, ninnilekku ethunnathu vare oro vazhiyum evideyo oru vere feel aayirunnath 🤔',
+      'Oru karyam clear aakkanam — ithokke sambhavichath njan lonely aayathukondalla.\n'
+      'Njan ente lokathil happy aayi, alone aayi, sukhamaayi jeevikkuvaayirunnu 😌\n'
+      'Aarum venam ennu polum thonniyirunnilla…',
+    ),
+    const StoryBeat(
+      'Annu stars verum stars, mazha verum mazha,\n'
+      'sunsets okke verum kadannupokunna oro divasam.',
+    ),
+    const StoryBeat('Pakshe pinne…'),
+    const StoryBeat('nee vannu. ✨'),
+
+    // ── Chapter 2: The first hello ─────────────────────────────────────
+    const StoryBeat(
+      'Sathyam paranja, onnum pratheekshichalla njan ninnod samsarichu thudangiyath.\n'
+      'Just oru normal chat, athrem ullu ennu karuthi.\n'
+      'Pakshe athu ennil enthokkeyo maattangal undakkum ennu annu ariyillayirunnu 🫠',
+    ),
+    const StoryBeat(
+      'Aadyam paricheyapettappo thanne oru stranger aayi thonniyilla.\n'
+      'Enthokkeyo munpe ariyunna oraalod samsarikkunna pole oru feel 🤔',
+    ),
+    const StoryBeat(
+      'Maybe, ninte peru polum ariyunnathinu munpe njan thedi kond irunnath ninne thanne aayirikkum.\n'
+      'Athukond aavum, ninnilekku ethunnathu vare oro vazhiyum evideyo oru vere feel aayirunnath.',
     ),
     const StoryBeat(
       'Stars okke orikkalum ithra bhangi aayirunnilla, sathyam.\n'
       'Ninte kannilekku aadyamayi nokkunna aa divasathinu vendi\n'
       'ellam koode enne prepare cheyyuvaayirunnu ennu thonnunnu ✨',
     ),
+
+    // ── Chapter 3: Slowly, then all at once ────────────────────────────
     const StoryBeat(
-      'Ee lokam ethra miracles thannalum,\n'
-      'njan pick cheyyunnath fairy talesil mathram kaanunna ee malaakhaye aayirikkum 😇',
+      'Pinne pathukke pathukke…\n'
+      'ninte oro message-num vendi phone nokki irikkunnath oru sheelam aayi 📱',
     ),
     const StoryBeat(
-      'Ninne kaanunnathinu munpe stars verum stars, mazha verum mazha,\n'
-      'sunsets okke verum kadannupokunna oro divasam.\n'
-      'Pakshe ninnod onnu samsarichu thudangiyappo, normal aaya oro karyavum bhangi aayi maari 🌅',
+      'Reply vannal chiri.\n'
+      'Vannillenkil "enthe ippo reply illathe?" ennu oru 50 vattam check cheyyal 😅',
     ),
     const StoryBeat(
-      'Lokam onnum change aayilla, Ansu.\n'
-      'Instead, ee lokathe njan kaanunna reethi nee angu change aakki.\n'
-      'Ippo oro nalla karyam kaanumbozhum aadyam ormma varunnath ninne aanu 🙂',
-    ),
-    const StoryBeat(
-      'Oru karyam clear aakkanam — njan ninne crush adiche lonely aayathukondalla.\n'
-      'Njan ente lokathil happy aayi, alone aayi, sukhamaayi jeevikkuvaayirunnu 😌\n'
-      'Pakshe pinne… nee vannu.',
+      'Chila divasam onnum samsarikkan illenkilum,\n'
+      'ninte oru "hmm" polum mathi ente mood set aavan 😌',
     ),
     const StoryBeat(
       'Ippo ente oro raathriyum theerunnath ninte oru \'Good Night\' message-il aanu,\n'
       'aakaashathiloode minni marayunna oru vaal-nakshathram pole 🌠',
     ),
     const StoryBeat(
+      'Ninnod samsarichu thudangiyappo, normal aaya oro karyavum bhangi aayi maari.\n'
+      'Mazha, sunset, oru paattu… ellathilum ippo nee und 🌅',
+    ),
+    const StoryBeat(
+      'Lokam onnum change aayilla, Ansu.\n'
+      'Instead, ee lokathe njan kaanunna reethi nee angu change aakki.\n'
+      'Ippo oro nalla karyam kaanumbozhum aadyam ormma varunnath ninne aanu 🙂',
+    ),
+
+    // ── Chapter 4: The question ────────────────────────────────────────
+    const StoryBeat(
+      'Oru divasam njan enne thanne oru chodyam chodichu…\n'
+      '"E oolel enthaa enikk ithra special aayi thonnunnath?" 🤔',
+    ),
+    const StoryBeat(
+      'Answer onnu alla, Ansu.\n'
+      'Oru list thanne undayi 😅',
+    ),
+    const StoryBeat(
+      'Ninte chiri, aa kannukal, ninte sound…\n'
+      'ninte chiri kelkkumbol njan ariyathe thanne chirichu pokum 😄',
+    ),
+    const StoryBeat(
+      'Ninte innocence, simplicity, sathyasandhatha…\n'
+      'pinne aa nalla, bhangiyulla manass 🤍',
+    ),
+    const StoryBeat(
+      'Enne "Shuttu" ennu vilikkunnath, idakk "Ashii" ennu vilikkunnath…\n'
+      'ath kelkkumbo ulla aa oru sugham, parayan pattilla 🥹',
+    ),
+    const StoryBeat(
+      'Ninte random pottatharam, silly jokes, cute reactions 😏\n'
+      'pinne aa cheriya cheriya mood changes.',
+    ),
+    const StoryBeat(
+      'Ninte jaada, naanam, vattu… 🤪 \n'
+      'enne bully cheyyunnath 😭, kaliyakkunnath, irritate cheyyunnath — ellam ishtaanu.',
+    ),
+    const StoryBeat(
+      'Ninte curiosity, excitement, energy, confidence,\n'
+      'ninte paattukal, random chinthakal, kunju kunju expressions, cheriya sheelangal…',
+    ),
+    const StoryBeat(
+      'Pinne ninte kuravukal polum.\n'
+      'Athum koode aanu nee. Athum enikk ishtaanu.',
+    ),
+    const StoryBeat(
+      'Enne manassilaakkunnath, comfort cheyyunnath, ente stress ellam kalayunnath,\n'
+      'saadhaarana nimishangal polum special aakkunnath ✨',
+    ),
+    const StoryBeat(
+      'Doorathe polum cheruthaakkunnath, samayam pokunnath ariyaathe aakkunnath,\n'
+      'pinne eppozhum ente chinthakalil thanne ullath 💭',
+    ),
+    const StoryBeat(
+      'List ivide theerunnilla.\n'
+      'Bakki muzhuvan parayan ee app pora 😂',
+    ),
+
+    // ── Chapter 5: The turning point ───────────────────────────────────
+    const StoryBeat(
       'Ninte varav oru cheriya karyam onnum alla.\n'
       'Ente muzhuvan jeevithatheyum light aakkiya oru miracle thanne aanu nee 💫',
     ),
     const StoryBeat(
-      'Chila divasam onnum samsarikkan illenkilum, ninte oru "hmm" polum mathi ente mood set aavan 😅\n'
-      'Ninte chiri kelkkumbol njan ariyathe thanne chirichu pokum, ath ippo oru habit aayi 😄',
+      'Ee lokam ethra miracles thannalum,\n'
+      'njan pick cheyyunnath fairy talesil mathram kaanunna ee malaakhaye aayirikkum 😇',
     ),
     const StoryBeat(
       'Ella kadhayilum oru turning point undallo…\n'
@@ -87,6 +170,13 @@ class RevealScreen extends StatefulWidget {
     ),
     for (final memory in config.sharedMemories)
       if (memory.trim().isNotEmpty) StoryBeat(memory.trim()),
+
+    // ── The last page ──────────────────────────────────────────────────
+    const StoryBeat('Appo… kadhayude last page ethi 📖'),
+    const StoryBeat(
+      'Ivide vare vaayichathinu thanks 🙂\n'
+      'Ini parayan ullath oru kaaryam maathram aanu.',
+    ),
     const StoryBeat('Ninnod ith parayanm, I know it matters'),
   ];
 
