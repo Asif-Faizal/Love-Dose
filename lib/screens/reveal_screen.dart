@@ -26,30 +26,64 @@ class RevealScreen extends StatefulWidget {
       'Preshnm nth vecha oru app anne indakkendi vann 😅, sarilla',
     ),
     const StoryBeat(
-      'Nammal enthengilum pirake orupaad odumpol athu nammale vittu akannu povum ennu njan evdeyo kettittund.\n'
-      'Ninne parichayappetta aa samayathu njan angane onnum chase cheyyukayayirunnilla.\n'
-      'Pakshe, unexpectedly, I ended up finding everything I didn\'t even know I was looking for—right in you. 😊',
+      'Okay, ini parayan pokunnath kurach cheesy aanu… sahichoo 🙈',
     ),
     const StoryBeat(
-      'Njn ninnod oru Plan B parnjind, seriosly that was my Plan A 😂\n'
-      'Hedonic adaptation enn paranj oru Concept ind, That means, every psychological process\n'
-      'Happy or Sadn, time aakm thorm koraym, stable avm. For me ninnod ulla feelings was opposite\n'
-      'Oro vattavm ninta msgn aay kathirkkal, ath oru obsession aay maari',
+      'Sathyam paranja, ninne parichayappedumbol njan onnum thedi nadakkuvayrnnilla.\n'
+      'Enthenkilum onnu kittiyaal mathi enna mood aayrnnu.\n'
+      'Pakshe kittiyath… ninne. Vere onninum pakaram vekkan pattatha onnu 🫠',
     ),
     const StoryBeat(
-      'E right person in wrong time pole ayrnn inj, but ath njn aloich edthappo vere reethiyil aay\n'
-      'Njn onninm prepared allayrnna samayath aan ninta varav, ann nki thonni \'why now?\' 🤨\n'
-      'Sheriknm time alla important ivde, right person ano? yes you are, then a time right alle? yes, of course!\n'
-      'So, I found you at the right time and nki realise cheyyan thaamasich, you are the right person at the right time 🤗',
+      'Maybe, ninte peru polum ariyunnathinu munpe njan thedikkondirunnath ninne thanne aayirikkum.\n'
+      'Athukondaavum, ninnilekku ethunnathu vare oro vazhiyum evideyo oru vere feel aayirunnath 🤔',
     ),
     const StoryBeat(
-      'Somewhere, inj first message ayakkimbalm samsaarikimbalm oru stragner aytt polm thoneela\n'
-      'Enikki ntho oru connection thonni, oru pure heart aytilla oralde energy 📈\n'
-      'Seriosly ninnod company avanamenn thonni appo thanne, korach mandi anennm manasilaykk 😆',
+      'Stars okke orikkalum ithra bhangi aayirunnilla, sathyam.\n'
+      'Ninte kannilekku aadyamayi nokkunna aa divasathinu vendi\n'
+      'ellam koode enne prepare cheyyuvaayirunnu ennu thonnunnu ✨',
     ),
     const StoryBeat(
-      'But, I know you are not perfect, and I am not near perfect either 😅. Atleast inj enne kaalm ethreyo better aan\n'
-      'Inj beautiful, funny, kind, smart, cute, and kore.. i\'m just a lucky guy Ansu, to have met you 🤷‍♂️',
+      'Ee lokam ethra miracles thannalum,\n'
+      'njan pick cheyyunnath fairy talesil mathram kaanunna ee malaakhaye aayirikkum 😇',
+    ),
+    const StoryBeat(
+      'Ninne kaanunnathinu munpe stars verum stars, mazha verum mazha,\n'
+      'sunsets okke verum kadannupokunna oro divasam.\n'
+      'Pakshe ninnod onnu samsarichu thudangiyappo, normal aaya oro karyavum bhangi aayi maari 🌅',
+    ),
+    const StoryBeat(
+      'Lokam onnum change aayilla, Ansu.\n'
+      'Instead, ee lokathe njan kaanunna reethi nee angu change aakki.\n'
+      'Ippo oro nalla karyam kaanumbozhum aadyam ormma varunnath ninne aanu 🙂',
+    ),
+    const StoryBeat(
+      'Oru karyam clear aakkanam — njan ninne crush adiche lonely aayathukondalla.\n'
+      'Njan ente lokathil happy aayi, alone aayi, sukhamaayi jeevikkuvaayirunnu 😌\n'
+      'Pakshe pinne… nee vannu.',
+    ),
+    const StoryBeat(
+      'Ippo ente oro raathriyum theerunnath ninte oru \'Good Night\' message-il aanu,\n'
+      'aakaashathiloode minni marayunna oru vaal-nakshathram pole 🌠',
+    ),
+    const StoryBeat(
+      'Ninte varav oru cheriya karyam onnum alla.\n'
+      'Ente muzhuvan jeevithatheyum light aakkiya oru miracle thanne aanu nee 💫',
+    ),
+    const StoryBeat(
+      'Chila divasam onnum samsarikkan illenkilum, ninte oru "hmm" polum mathi ente mood set aavan 😅\n'
+      'Ninte chiri kelkkumbol njan ariyathe thanne chirichu pokum, ath ippo oru habit aayi 😄',
+    ),
+    const StoryBeat(
+      'Ella kadhayilum oru turning point undallo…\n'
+      'ente kadhayil athu nee aanu.',
+    ),
+    const StoryBeat(
+      'Ente heart full aayi enteth aanu ennu polum ippo parayan pattumo ennariyilla…\n'
+      'kaaranam athu motham ninne kond niranjirikkuva 🫶',
+    ),
+    const StoryBeat(
+      'Njan valiya poet onnum alla, ithokke ezhuthumbol thanne enikk chamal aavunnund 🙈\n'
+      'But ithil oru word polum extra alla. Ellam sathyam aanu.',
     ),
     for (final memory in config.sharedMemories)
       if (memory.trim().isNotEmpty) StoryBeat(memory.trim()),
